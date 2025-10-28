@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tampilan Responsif</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <img src="foto Ve.jpg" alt="Foto Profil" />
+    <h1>Verynna Putri Zahra</h1>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav>
+    <button data-target="profile" class="active">Profile</button>
+    <button data-target="pendidikan">Pendidikan</button>
+    <button data-target="keahlian">Keahlian</button>
+    <button data-target="kontak">Kontak</button>
+  </nav>
+
+  <!-- SECTION UTAMA -->
+  <section id="content">
+    <!-- PROFIL -->
+    <div id="profile" class="content-section active">
+      <h2>Biodata</h2>
+      <div class="profil-box">
+        <p><strong>NIM:</strong> 230401010112</p>
+        <p><strong>Nama:</strong> Verynna Putri Zahra</p>
+        <p><strong>Agama:</strong> Islam</p>
+        <p><strong>Tanggal Lahir:</strong> 19 Juni 2006</p>
+        <p><strong>Tempat Lahir:</strong> Tangerang</p>
+      </div>
+      <p class="intro">
+        Saya lahir pada 19 Juni 2006 di Kota Tangerang Selatan. Saat ini, saya sedang menempuh pendidikan di <strong>Universitas Pembangunan Jaya</strong> sebagai mahasiswa <strong>Program Studi Sistem Informasi.</strong><br><br>
+        Saya merupakan pribadi ambivert, yang bisa menyesuaikan diri baik dalam suasana ramai maupun saat menyendiri. Saya suka berinteraksi dengan orang lain, tapi juga menikmati waktu sendiri untuk berpikir dan berkreasi.
+        Saya bersemangat untuk terus belajar, mengembangkan diri, dan mengeksplorasi hal-hal baru, terutama di bidang teknologi dan informasi.
+      </p>
+    </div>
+
+    <!-- PENDIDIKAN -->
+    <div id="pendidikan" class="content-section">
+      <h2>Pendidikan</h2>
+
+      <div class="edu-card">
+        <h3>Universitas Pembangunan Jaya</h3>
+        <p class="edu-year">2024 - Sekarang</p>
+        <p class="edu-major">S1 Sistem Informasi</p>
+      </div>
+
+      <div class="edu-card">
+        <h3>SMA Waskito</h3>
+        <p class="edu-year">2021 - 2024</p>
+        <p class="edu-major">IPA</p>
+      </div>
+
+      <div class="edu-card">
+        <h3>SMP Negeri 12 Tangerang Selatan</h3>
+        <p class="edu-year">2019 - 2021</p>
+      </div>
+
+      <div class="edu-card">
+        <h3>SDN Pondok Aren 02</h3>
+        <p class="edu-year">2013 - 2018</p>
+      </div>
+    </div>
+
+    <!-- KEAHLIAN -->
+    <div id="keahlian" class="content-section">
+      <h2>Keahlian</h2>
+      <div class="skills">
+        <span>Menguasai dasar HTML dan CSS</span>
+        <span>Mampu membuat desain UI/UX sederhana</span>
+        <span>Terampil menggunakan Microsoft Word</span>
+        <span>Terampil menggunakan Microsoft Excel</span>
+        <span>Mampu Berkomunikasi & Kerja Tim dengan baik</span>
+      </div>
+    </div>
+
+    <!-- KONTAK -->
+    <div id="kontak" class="content-section">
+      <h2>Kontak</h2>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> verynnaputri@gmail.com</li>
+        <li><strong>Instagram:</strong> @verynnaptrz</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ASIDE -->
+  <aside>
+    <h2>Hobi</h2>
+    <p>• Menari<br>• Menyanyi<br>• Melukis<br>• Menonton film</p><br>
+      <p class="intro">
+        Saya memiliki hobi menari, menyanyi, melukis, dan menonton film. Sejak kecil saya sudah menyukai menari dan sering ikut pentas seni tari, bahkan pernah menang di ajang FLS2N tingkat SMA. Menari bagi saya adalah cara mengekspresikan diri dan meningkatkan kepercayaan diri.
+        <br><br>
+        Saya juga senang menyanyi untuk menghibur diri dan menambah semangat, terutama dengan lagu-lagu boyband seperti Cortis. Selain itu, melukis menjadi sarana saya menyalurkan imajinasi dan menenangkan pikiran. Untuk hiburan, saya suka menonton film aksi karena ceritanya seru dan menegangkan.
+      </p>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>Tiktok : @verynnaptrz<br>Instagram : @verynnaptrz</div>
+    <div><p>&copy; 2025 Verynna Putri Zahra. All Rights Reserved.</p></div>
+    <div>UTSPROFILE</div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const buttons = document.querySelectorAll("nav button");
+    const contents = document.querySelectorAll(".content-section");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        buttons.forEach(btn => btn.classList.remove("active"));
+        contents.forEach(c => c.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

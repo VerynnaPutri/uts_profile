@@ -1,0 +1,519 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Nunito:wght@400;500&family=Poppins:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  transition: all 0.4s ease;
+}
+
+/* ==== BACKGROUND UTAMA DI SELURUH HALAMAN ==== */
+body {
+  display: grid;
+  min-height: 100vh;
+  color: #2c3e50;
+
+  /* Background dengan transparansi lembut biar gambar kelihatan */
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), 
+    url("bg web.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+
+/* HEADER — seragam semua layar */
+header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(90deg, #2c3e50, #34495e);
+  color: white;
+  padding: 10px 20px;
+  height: 90px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  width: 100%;
+}
+
+header img {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-right: 15px;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* NAVBAR */
+nav {
+  grid-area: nav;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  gap: 15px;
+  border-radius: 12px;
+}
+
+nav button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(52, 152, 219, 0.3);
+}
+
+nav button:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* SECTION */
+section {
+  grid-area: section;
+  background-color: white;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
+}
+
+/* ASIDE */
+aside {
+  grid-area: aside;
+  background-color: #ecf0f1;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+}
+
+/* FOOTER — seragam semua layar */
+footer {
+  grid-area: footer;
+  display: flex;
+  justify-content: space-between; /* kiri-tengah-kanan */
+  align-items: center;
+  background: linear-gradient(90deg, #2c3e50, #34495e);
+  color: white;
+  padding: 10px 20px;
+  height: 70px;
+  font-size: 1rem;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+  width: 100%;
+}
+
+footer div {
+  flex: 1;               /* tiga kolom rata */
+  text-align: center;    /* tengah default */
+}
+
+footer div:first-child {
+  text-align: left;      /* kiri */
+}
+
+footer div:last-child {
+  text-align: right;     /* kanan */
+}
+
+/* =========================== */
+/* RESPONSIF */
+/* =========================== */
+
+/* SMARTPHONE */
+@media (max-width: 600px) {
+  body {
+    grid-template-areas:
+      "header"
+      "nav"
+      "section"
+      "aside"
+      "footer";
+    grid-template-rows: 90px auto 1fr auto 70px;
+  }
+
+  nav {
+    flex-direction: column;
+    height: 100%;
+  }
+
+  nav button {
+    width: 90%;
+    margin: auto;
+    font-size: 14px;
+  }
+
+  section {
+    min-height: 350px;
+    margin-bottom: 20px;
+  }
+
+  aside {
+    min-height: 300px;
+    margin-top: auto;
+    margin-bottom: 20px;
+  }
+    footer {
+    grid-area: footer;
+    display: flex;
+    justify-content: space-between; /* tetap kiri–tengah–kanan */
+    align-items: center;
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    color: white;
+    padding: 10px;
+    font-size: 0.8rem;
+    flex-wrap: wrap;             /* biar bisa turun kalau sempit */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    height: auto;                /* tinggi menyesuaikan isi */
+    box-sizing: border-box;
+  }
+
+  footer div {
+    flex: 1;                     /* bagi jadi 3 kolom seimbang */
+    text-align: center;
+    padding: 4px;
+  }
+
+  footer div:first-child {
+    text-align: left;
+  }
+
+  footer div:last-child {
+    text-align: right;
+  }
+}
+
+/* TABLET POTRAIT */
+@media (min-width: 601px) and (max-width: 900px) {
+  body {
+    grid-template-areas:
+      "header"
+      "nav"
+      "section"
+      "aside"
+      "footer";
+    grid-template-rows: 90px auto 1fr auto 70px;
+  }
+
+  nav {
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  nav button {
+    width: auto;
+    min-width: 120px;
+  }
+
+  section,
+  aside {
+    width: 90%;
+    margin: 0 auto;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+  }
+
+  section {
+    min-height: 350px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+
+  aside {
+    min-height: 300px;
+    margin-bottom: 20px;
+  }
+}
+
+/* TABLET LANDSCAPE */
+@media (min-width: 901px) and (max-width: 1200px) {
+  body {
+    grid-template-areas:
+      "header header"
+      "nav section"
+      "aside aside"
+      "footer footer";
+    grid-template-columns: 25% 75%;
+    grid-template-rows: 90px auto auto 70px;
+    gap: 15px;
+  }
+
+  nav {
+    flex-direction: column;
+    height: 100%;
+  }
+
+  footer {
+    margin-top: 20px;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1201px) {
+  body {
+    grid-template-areas:
+      "header header header"
+      "nav section aside"
+      "footer footer footer";
+    grid-template-columns: 25% 50% 25%;
+    grid-template-rows: 90px auto 70px;
+  }
+
+  nav {
+    flex-direction: column;
+    height: 95%;
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+    section {
+    min-height: 350px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+
+    aside {
+    min-height: 300px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+}
+
+/* === KONTEN INTERAKTIF === */
+.content-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.content-section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tombol aktif di navbar */
+nav button.active {
+  background-color: #1d6fa5;
+  transform: scale(1.05);
+}
+
+/* === STYLING TAMBAHAN UNTUK ISI TIAP SECTION === */
+
+h2 {
+  color: #1d6fa5;
+  border-bottom: 2px solid #1d6fa5;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.profil-box {
+  background: rgba(240, 248, 255, 0.7);
+  border-left: 4px solid #3498db;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.profil-box p {
+  margin: 6px 0;
+}
+
+.intro {
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* Pendidikan */
+.edu-list {
+  list-style: none;
+}
+
+.edu-list li {
+  background: rgba(236, 240, 241, 0.8);
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.edu-list li:hover {
+  transform: scale(1.03);
+}
+
+
+/* Keahlian */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills span {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 500;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Kontak */
+.contact-list {
+  list-style: none;
+}
+
+.contact-list li {
+  background: rgba(255,255,255,0.7);
+  margin-bottom: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.contact-list strong {
+  color: #1d6fa5;
+}
+
+/* === KARTU PENDIDIKAN SESUAI WARNA TEMA === */
+.edu-card {
+  background-color: #ffffff;
+  border-left: 5px solid #3498db; /* biru utama senada tombol */
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin: 15px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 14px rgba(52, 152, 219, 0.25);
+}
+
+.edu-card h3 {
+  color: #2c3e50; /* warna teks utama header/footer */
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.edu-year {
+  font-style: italic;
+  color: #2980b9; /* biru medium */
+  margin-bottom: 5px;
+}
+
+.edu-major {
+  color: #2c3e50;
+}
+/* === ANIMASI MUNCUL LEMBUT UNTUK KARTU PENDIDIKAN === */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#pendidikan.active .edu-card {
+  animation: fadeSlideUp 0.6s ease forwards;
+}
+
+/* biar munculnya bergantian */
+#pendidikan.active .edu-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+#pendidikan.active .edu-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+#pendidikan.active .edu-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+#pendidikan.active .edu-card:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+/* === ANIMASI PROFIL === */
+@keyframes fadeInProfile {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px); /* mulai agak ke kiri dan transparan */
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0); /* balik ke posisi normal dan terlihat */
+  }
+}
+
+#profil.active .profil-box,
+#profil.active .intro {
+  animation: fadeInProfile 0.8s ease forwards;
+}
+
+/* === ANIMASI KEAHLIAN === */
+@keyframes popInSkill {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#keahlian.active .skills span {
+  animation: popInSkill 0.5s ease forwards;
+}
+
+/* Biar munculnya satu-satu */
+#keahlian.active .skills span:nth-child(1) { animation-delay: 0s; }
+#keahlian.active .skills span:nth-child(2) { animation-delay: 0.1s; }
+#keahlian.active .skills span:nth-child(3) { animation-delay: 0.2s; }
+#keahlian.active .skills span:nth-child(4) { animation-delay: 0.3s; }
+#keahlian.active .skills span:nth-child(5) { animation-delay: 0.4s; }
+
+/* === ANIMASI KONTAK === */
+@keyframes fadeSlideContact {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#kontak.active .contact-list li {
+  animation: fadeSlideContact 0.6s ease forwards;
+}
+
+/* biar muncul bergantian */
+#kontak.active .contact-list li:nth-child(2) { animation-delay: 0.1s; }
+#kontak.active .contact-list li:nth-child(3) { animation-delay: 0.2s; }
+#kontak.active .contact-list li:nth-child(4) { animation-delay: 0.3s; }
